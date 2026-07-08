@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Personal finance</p>
+          <h1>Expense Tracker</h1>
+          <p class="subtitle">Capture every expense, group them by category, and monitor your spending.</p>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel">
+          <h2>Add Expense</h2>
+          <form id="expense-form" class="expense-form">
+            <label>
+              Amount
+              <input id="amount" type="number" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+            <label>
+              Description
+              <input id="description" type="text" placeholder="Lunch, transport, rent..." required />
+            </label>
+            <label>
+              Category
+              <input id="category" type="text" placeholder="Food" required />
+            </label>
+            <label>
+              Date
+              <input id="date" type="date" required />
+            </label>
+            <button type="submit">Add Expense</button>
+          </form>
+          <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Filters</h2>
+          <div class="filters">
+            <label>
+              Category
+              <select id="category-filter">
+                <option value="all">All</option>
+              </select>
+            </label>
+            <label>
+              From
+              <input id="start-date" type="date" />
+            </label>
+            <label>
+              To
+              <input id="end-date" type="date" />
+            </label>
+            <button id="reset-filters" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="panel summary-panel">
+          <h2>Summary</h2>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span>Total</span>
+              <strong id="total-expenses">$0.00</strong>
+            </div>
+            <div class="summary-card">
+              <span>Entries</span>
+              <strong id="expense-count">0</strong>
+            </div>
+          </div>
+          <div class="category-breakdown">
+            <h3>By Category</h3>
+            <ul id="category-summary-list" class="category-list"></ul>
+          </div>
+        </section>
+
+        <section class="panel list-panel">
+          <h2>Expenses</h2>
+          <div id="expense-list" class="expense-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
